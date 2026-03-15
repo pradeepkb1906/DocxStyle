@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocxEngine CDN Test</title>
+<!-- DEPENDENCY CDNs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@gc123/html-docx-js/dist/html-docx.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<!-- DOCX ENGINE CDN (from your GitHub via jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pradeepkb1906/DocxStyle@main/docx-engine.css">
+<script>
+// ============================================
+// THIS IS THE ONLY PART THE LLM GENERATES
+// ============================================
+const DOC_DATA = {
+  meta: {
+    title: "CDN Test: Quarterly Sales Report",
+    subtitle: "DocxEngine Library Validation -- Q1 2026",
+    date: "March 15, 2026",
+    audience: "Engineering Team",
+    docType: "Quarterly Sales Report",
+    style: "IBM Carbon",
+    classification: "Internal",
+    reference: "TEST-CDN-001",
+    filename: "cdn-test-quarterly-sales-2026.docx"
+  },
+  style: {
+    id: "carbon"
+  },
+  kpis: [
+    { value: "$12.4M", label: "Total Revenue", color: null },
+    { value: "23.5%", label: "YoY Growth", color: "#6929c4" },
+    { value: "847", label: "New Customers", color: "#005d5d" },
+    { value: "94.2%", label: "Retention Rate", color: "#9f1853" }
+  ],
+  sections: [
+    {
+      id: "executive-summary",
+      title: "1. Executive Summary",
+      content: [
+        { type: "p", text: "This document serves as a proof-of-concept for the DocxEngine CDN architecture. Instead of the LLM generating 800+ lines of HTML, CSS, and JavaScript on every response, the rendering engine is loaded from a CDN. The LLM now only outputs this compact JSON data block." },
+        { type: "p", text: "Q1 2026 has demonstrated exceptional growth across all business units, with total revenue reaching $12.4M, representing a 23.5% year-over-year increase. The cloud services division led growth at 34.2%, while consulting services maintained steady performance at 18.7% growth." },
+        { type: "callout", style: "success", text: "CDN approach validated -- LLM output reduced from ~800 lines to ~200 lines (75% reduction in output tokens)." },
+        { type: "h3", text: "1.1 Key Highlights" },
+        { type: "ul", items: [
+          "Revenue exceeded forecast by 8.3%, driven by enterprise cloud adoption",
+          "Customer acquisition cost reduced by 15% through automated marketing pipelines",
+          "Net Promoter Score improved from 62 to 71, highest in company history",
+          "Three new strategic partnerships signed with Fortune 500 companies"
+        ]}
+      ]
+    },
+    {
+      id: "revenue-analysis",
+      title: "2. Revenue Analysis",
+      content: [
+        { type: "p", text: "Revenue performance in Q1 2026 showed strong momentum across all product lines. The SaaS platform contributed $5.8M (46.8% of total revenue), while professional services accounted for $3.9M (31.5%). License revenue and support contracts made up the remaining $2.7M (21.7%)." },
+        { type: "table", caption: "Exhibit 1: Revenue by Business Unit", source: "Finance Department, March 2026",
+          headers: ["Business Unit", "Q1 2025", "Q1 2026", "Growth", "% of Total"],
+          rows: [
+            ["Cloud Platform", "$3.2M", "$4.3M", "+34.2%", "34.7%"],
+            ["SaaS Products", "$4.1M", "$5.8M", "+41.5%", "46.8%"],
+            ["Consulting", "$2.1M", "$2.5M", "+18.7%", "20.2%"],
+            ["Support & Maintenance", "$0.7M", "$0.8M", "+14.3%", "6.5%"]
+          ]
+        },
+        { type: "chart", chartType: "bar", caption: "Exhibit 2: Revenue Comparison Q1 2025 vs Q1 2026", source: "Finance Department",
+          labels: ["Cloud Platform", "SaaS Products", "Consulting", "Support"],
+          datasets: [
+            { label: "Q1 2025 ($M)", data: [3.2, 4.1, 2.1, 0.7] },
+            { label: "Q1 2026 ($M)", data: [4.3, 5.8, 2.5, 0.8] }
+          ]
+        },
+        { type: "callout", style: "info", text: "SaaS products showed the highest absolute growth at $1.7M, driven by the launch of the Enterprise Analytics module in January 2026." }
+      ]
+    },
+    {
+      id: "market-share",
+      title: "3. Market Share Analysis",
+      content: [
+        { type: "p", text: "Market positioning improved significantly in Q1 2026. Our overall market share in the enterprise cloud segment grew from 8.2% to 11.4%, making us the fourth-largest provider in the mid-market segment." },
+        { type: "chart", chartType: "pie", caption: "Exhibit 3: Market Share Distribution Q1 2026", source: "Industry Analysis Report",
+          labels: ["AWS", "Azure", "Google Cloud", "Our Platform", "Others"],
+          datasets: [{ data: [32, 24, 18, 11.4, 14.6] }]
+        },
+        { type: "p", text: "The competitive landscape continues to evolve, with particular pressure in the hybrid cloud segment. Our differentiation through AI-native capabilities and industry-specific solutions has proven effective in winning mid-market enterprise deals." }
+      ]
+    },
+    {
+      id: "growth-trends",
+      title: "4. Growth Trends",
+      content: [
+        { type: "p", text: "The 12-month revenue trend shows consistent acceleration. Monthly recurring revenue (MRR) has grown from $2.8M in April 2025 to $4.3M in March 2026, a compound monthly growth rate of 3.8%." },
+        { type: "chart", chartType: "line", caption: "Exhibit 4: Monthly Revenue Trend (12-Month)", source: "Revenue Operations",
+          labels: ["Apr-25", "May-25", "Jun-25", "Jul-25", "Aug-25", "Sep-25", "Oct-25", "Nov-25", "Dec-25", "Jan-26", "Feb-26", "Mar-26"],
+          datasets: [
+            { label: "MRR ($M)", data: [2.8, 2.9, 3.1, 3.2, 3.4, 3.5, 3.6, 3.7, 3.8, 4.0, 4.1, 4.3] },
+            { label: "Target ($M)", data: [2.7, 2.9, 3.0, 3.1, 3.3, 3.4, 3.5, 3.6, 3.8, 3.9, 4.0, 4.2] }
+          ]
+        },
+        { type: "callout", style: "warning", text: "While growth trajectory is positive, Q2 pipeline coverage stands at 2.8x vs target of 3.5x. Additional pipeline generation efforts are recommended for the EMEA region." }
+      ]
+    },
+    {
+      id: "customer-metrics",
+      title: "5. Customer Metrics",
+      content: [
+        { type: "p", text: "Customer acquisition and retention metrics continued their positive trend in Q1 2026. Total active customers reached 2,847, up from 2,312 in Q1 2025. The average contract value (ACV) increased by 12% to $52,400." },
+        { type: "table", caption: "Exhibit 5: Customer Health Metrics", source: "Customer Success Team",
+          headers: ["Metric", "Q4 2025", "Q1 2026", "Change", "Target"],
+          rows: [
+            ["Active Customers", "2,614", "2,847", "+8.9%", "2,800"],
+            ["Net Revenue Retention", "112%", "118%", "+6pp", "115%"],
+            ["Avg Contract Value", "$47,800", "$52,400", "+9.6%", "$50,000"],
+            ["Churn Rate", "4.8%", "3.2%", "-1.6pp", "4.0%"],
+            ["NPS Score", "62", "71", "+9pts", "65"]
+          ]
+        },
+        { type: "p", text: "The reduction in churn rate from 4.8% to 3.2% represents the most significant improvement, driven by the new customer health scoring system implemented in December 2025." }
+      ]
+    },
+    {
+      id: "regional-performance",
+      title: "6. Regional Performance",
+      content: [
+        { type: "p", text: "North America remained the largest revenue contributor at 58% of total revenue, while APAC showed the fastest growth rate at 42% year-over-year. EMEA performance was stable but below target due to delayed enterprise deals in the DACH region." },
+        { type: "chart", chartType: "bar", caption: "Exhibit 6: Revenue by Region", source: "Regional Sales Reports",
+          labels: ["North America", "EMEA", "APAC", "LATAM"],
+          datasets: [
+            { label: "Revenue ($M)", data: [7.2, 2.8, 1.8, 0.6] }
+          ]
+        },
+        { type: "table", caption: "Exhibit 7: Regional Performance Summary", source: "Regional Sales Reports",
+          headers: ["Region", "Revenue", "% of Total", "YoY Growth", "vs Target"],
+          rows: [
+            ["North America", "$7.2M", "58.1%", "+21.0%", "+5.2%"],
+            ["EMEA", "$2.8M", "22.6%", "+12.0%", "-8.4%"],
+            ["APAC", "$1.8M", "14.5%", "+42.0%", "+15.1%"],
+            ["LATAM", "$0.6M", "4.8%", "+25.0%", "+2.3%"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "product-pipeline",
+      title: "7. Product Pipeline",
+      content: [
+        { type: "p", text: "The product team delivered three major releases in Q1 2026, including the AI-powered analytics dashboard, enhanced security compliance module, and the multi-cloud orchestration feature. These releases contributed to a 28% increase in product-led qualified leads." },
+        { type: "ol", items: [
+          "AI Analytics Dashboard (launched Jan 15) -- 340 enterprise activations in first 60 days",
+          "Security Compliance Module v3.0 (launched Feb 1) -- SOC2 and HIPAA automation",
+          "Multi-Cloud Orchestrator (launched Mar 1) -- supports AWS, Azure, GCP unified management"
+        ]},
+        { type: "callout", style: "info", text: "The AI Analytics Dashboard has achieved the highest adoption rate of any new feature launch, with 89% of enterprise customers activating within 30 days." }
+      ]
+    },
+    {
+      id: "financial-outlook",
+      title: "8. Financial Outlook",
+      content: [
+        { type: "p", text: "Based on Q1 performance and current pipeline, the full-year 2026 revenue forecast has been revised upward from $48M to $52M. This represents a 28% growth over FY2025 actuals of $40.6M." },
+        { type: "chart", chartType: "line", caption: "Exhibit 8: Full Year Revenue Forecast", source: "FP&A Model, March 2026",
+          labels: ["Q1", "Q2", "Q3", "Q4"],
+          datasets: [
+            { label: "2025 Actual ($M)", data: [10.1, 9.8, 10.2, 10.5] },
+            { label: "2026 Forecast ($M)", data: [12.4, 12.8, 13.2, 13.6] }
+          ]
+        },
+        { type: "p", text: "Key assumptions underlying the forecast include: continued APAC expansion, successful launch of the AI Agent platform in Q3, and stable macroeconomic conditions in core markets." }
+      ]
+    },
+    {
+      id: "risks-mitigations",
+      title: "9. Risks and Mitigations",
+      content: [
+        { type: "p", text: "Several risk factors have been identified that could impact Q2-Q4 performance. The risk committee has developed mitigation strategies for each identified risk area." },
+        { type: "table", caption: "Exhibit 9: Risk Register", source: "Risk Management Committee",
+          headers: ["Risk", "Probability", "Impact", "Mitigation"],
+          rows: [
+            ["EMEA pipeline shortfall", "Medium", "High", "Accelerated partner recruitment program"],
+            ["Key talent attrition", "Low", "High", "Retention packages for top 50 performers"],
+            ["Competitive pricing pressure", "High", "Medium", "Value-based pricing framework rollout"],
+            ["Cloud infrastructure costs", "Medium", "Medium", "Multi-cloud optimization initiative"]
+          ]
+        },
+        { type: "callout", style: "warning", text: "Competitive pricing pressure in the mid-market segment requires immediate attention. Three deals in Q1 were lost to aggressive competitor pricing." }
+      ]
+    },
+    {
+      id: "next-steps",
+      title: "10. Next Steps and Recommendations",
+      content: [
+        { type: "p", text: "Based on Q1 performance analysis, the following strategic actions are recommended for Q2 2026 to maintain growth momentum and address identified gaps." },
+        { type: "ol", items: [
+          "Launch EMEA pipeline acceleration program by April 15, targeting 50 new enterprise opportunities",
+          "Expand APAC sales team by 8 headcount to capitalize on regional momentum",
+          "Release AI Agent platform beta to 20 design partners by June 1",
+          "Implement value-based pricing framework across all product lines by May 15",
+          "Conduct quarterly business review with top 25 customers to improve retention metrics"
+        ]},
+        { type: "p", text: "The executive leadership team will review progress against these recommendations at the mid-quarter checkpoint scheduled for May 15, 2026." },
+        { type: "callout", style: "success", text: "Q1 2026 performance positions the company well for achieving the revised $52M annual target. Continued focus on cloud platform expansion and AI capabilities will be key differentiators." }
+      ]
+    }
+  ]
+};
+// ============================================
+// END -- THIS IS ALL THE LLM NEEDS TO OUTPUT
+// ============================================
+</script>
+</head>
+<body>
+<div class="shell">
+<div class="card">
+  <div class="btn-row">
+    <button class="btn btn-primary" id="downloadBtn">Download as DOCX</button>
+    <button class="btn btn-secondary" id="previewBtn">Full Preview</button>
+  </div>
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="status" id="statusText"></div>
+</div>
+<div class="card">
+  <div class="title" id="docTitle"></div>
+  <div class="subtitle" id="docSubtitle"></div>
+  <div class="meta" id="docMeta"></div>
+</div>
+<div class="card">
+  <h2 style="margin:0 0 12px;font-size:14pt">Table of Contents</h2>
+  <div class="toc" id="tocList"></div>
+</div>
+<div class="card" id="kpiCard" style="display:none">
+  <div class="kpi-row" id="kpiRow"></div>
+</div>
+<div class="card">
+  <h2 style="margin:0 0 16px;font-size:14pt">Document Sections</h2>
+  <div id="sectionsList"></div>
+</div>
+<div class="preview-frame" id="previewFrame"></div>
+</div>
+<!-- DOCX ENGINE FROM CDN (jsDelivr via GitHub) -->
+<script src="https://cdn.jsdelivr.net/gh/pradeepkb1906/DocxStyle@main/docx-engine.js"></script>
+</body>
+</html>

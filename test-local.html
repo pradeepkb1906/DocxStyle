@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocxEngine LOCAL Test</title>
+<!-- DEPENDENCY CDNs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@gc123/html-docx-js/dist/html-docx.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<!-- LOCAL references (for testing before push) -->
+<link rel="stylesheet" href="./docx-engine.css">
+<script>
+const DOC_DATA = {
+  meta: {
+    title: "LOCAL Test: Quarterly Sales Report",
+    subtitle: "Testing docx-engine.js with local file references",
+    date: "March 16, 2026",
+    audience: "Engineering Team",
+    docType: "Quarterly Sales Report",
+    style: "IBM Carbon",
+    classification: "Internal",
+    reference: "TEST-LOCAL-001",
+    filename: "local-test-sales-report-2026.docx"
+  },
+  style: { id: "carbon" },
+  kpis: [
+    { value: "$12.4M", label: "Total Revenue", color: null },
+    { value: "23.5%", label: "YoY Growth", color: "#6929c4" },
+    { value: "847", label: "New Customers", color: "#005d5d" },
+    { value: "94.2%", label: "Retention Rate", color: "#9f1853" }
+  ],
+  sections: [
+    {
+      id: "test-section",
+      title: "1. CDN Architecture Test",
+      content: [
+        { type: "p", text: "This test validates that the DocxEngine library correctly loads from local files, resolves the IBM Carbon style preset from just style.id='carbon', and renders the preview shell with KPIs, TOC, section previews, charts, and tables." },
+        { type: "p", text: "If you can see this page rendered correctly with KPI cards above, a table of contents, and section previews -- the engine is working. Click 'Download as DOCX' to test the full export pipeline." },
+        { type: "callout", style: "success", text: "If this callout renders with a green left border and light green background, the style resolver is working correctly." },
+        { type: "table", caption: "Exhibit 1: Token Savings Analysis", source: "Architecture Review",
+          headers: ["Metric", "Before (Inline)", "After (CDN)", "Savings"],
+          rows: [
+            ["HTML Template Lines", "~400", "~30", "92%"],
+            ["CSS Lines", "~100", "0 (CDN)", "100%"],
+            ["JS Engine Lines", "~200", "0 (CDN)", "100%"],
+            ["DOC_DATA JSON Lines", "~200", "~200", "0%"],
+            ["Total LLM Output", "~800", "~230", "71%"]
+          ]
+        },
+        { type: "chart", chartType: "bar", caption: "Exhibit 2: Output Token Comparison", source: "Architecture Review",
+          labels: ["HTML Template", "CSS Styles", "JS Engine", "DOC_DATA JSON"],
+          datasets: [
+            { label: "Before (lines)", data: [400, 100, 200, 200] },
+            { label: "After (lines)", data: [30, 0, 0, 200] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "style-test",
+      title: "2. Style Preset Test",
+      content: [
+        { type: "p", text: "The style resolver should automatically expand style.id='carbon' into the full IBM Carbon color palette, font settings, and chart colors. This means the LLM only needs to output one line -- style: { id: 'carbon' } -- instead of 10+ lines of color definitions." },
+        { type: "chart", chartType: "pie", caption: "Exhibit 3: Revenue by Segment", source: "Test Data",
+          labels: ["Cloud", "SaaS", "Consulting", "Support"],
+          datasets: [{ data: [35, 30, 25, 10] }]
+        },
+        { type: "callout", style: "info", text: "The pie chart above should use IBM Carbon chart colors: blue (#0f62fe), purple (#6929c4), teal (#1192e8), dark teal (#005d5d)." },
+        { type: "callout", style: "warning", text: "If colors appear as generic defaults, the style resolver is not loading the preset correctly." }
+      ]
+    },
+    {
+      id: "chart-types",
+      title: "3. Chart Type Validation",
+      content: [
+        { type: "p", text: "Testing line chart rendering to ensure all chart types work through the CDN engine." },
+        { type: "chart", chartType: "line", caption: "Exhibit 4: Monthly Trend Test", source: "Test Data",
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          datasets: [
+            { label: "Actual", data: [10, 15, 22, 28, 35, 42] },
+            { label: "Target", data: [12, 18, 24, 30, 36, 42] }
+          ]
+        },
+        { type: "p", text: "All four chart types (bar, pie, line, and tables) should render correctly both in the preview and in the downloaded DOCX file." }
+      ]
+    }
+  ]
+};
+</script>
+</head>
+<body>
+<div class="shell">
+<div class="card">
+  <div class="btn-row">
+    <button class="btn btn-primary" id="downloadBtn">Download as DOCX</button>
+    <button class="btn btn-secondary" id="previewBtn">Full Preview</button>
+  </div>
+  <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="status" id="statusText"></div>
+</div>
+<div class="card">
+  <div class="title" id="docTitle"></div>
+  <div class="subtitle" id="docSubtitle"></div>
+  <div class="meta" id="docMeta"></div>
+</div>
+<div class="card">
+  <h2 style="margin:0 0 12px;font-size:14pt">Table of Contents</h2>
+  <div class="toc" id="tocList"></div>
+</div>
+<div class="card" id="kpiCard" style="display:none">
+  <div class="kpi-row" id="kpiRow"></div>
+</div>
+<div class="card">
+  <h2 style="margin:0 0 16px;font-size:14pt">Document Sections</h2>
+  <div id="sectionsList"></div>
+</div>
+<div class="preview-frame" id="previewFrame"></div>
+</div>
+<!-- LOCAL engine reference -->
+<script src="./docx-engine.js"></script>
+</body>
+</html>

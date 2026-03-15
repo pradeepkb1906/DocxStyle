@@ -1,0 +1,184 @@
+/**
+ * DocxEngine Preview Shell Styles v1.0.0
+ * CDN: https://cdn.jsdelivr.net/gh/pradeepkb1906/DocxStyle@main/docx-engine.css
+ */
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 24pt;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  font-size: 13pt;
+  color: #0f62fe;
+  margin: 0 0 12px;
+}
+
+.meta {
+  font-size: 10pt;
+  color: #666;
+  line-height: 1.8;
+}
+
+.meta span {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+.toc {
+  margin: 20px 0;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.toc a {
+  display: block;
+  padding: 6px 0;
+  color: #0f62fe;
+  text-decoration: none;
+  border-bottom: 1px dotted #e0e0e0;
+  font-size: 11pt;
+}
+
+.toc a:hover {
+  background: #edf5ff;
+}
+
+.kpi-row {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.kpi {
+  flex: 1;
+  padding: 14px 18px;
+  background: #f4f4f4;
+  border-left: 4px solid #0f62fe;
+  border-radius: 0 8px 8px 0;
+}
+
+.kpi-val {
+  font-size: 20pt;
+  font-weight: 700;
+  color: #0f62fe;
+}
+
+.kpi-lbl {
+  font-size: 9pt;
+  color: #525252;
+  margin-top: 2px;
+}
+
+.section-preview {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.section-preview h3 {
+  margin: 0 0 4px;
+  font-size: 12pt;
+  color: #161616;
+}
+
+.section-preview p {
+  margin: 0;
+  font-size: 10pt;
+  color: #666;
+  line-height: 1.5;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13pt;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #0f62fe;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0043ce;
+}
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #161616;
+}
+
+.btn-secondary:hover {
+  background: #c6c6c6;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 10pt;
+  color: #525252;
+}
+
+.preview-frame {
+  background: #fff;
+  padding: 40px;
+  margin-top: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: none;
+}
+
+.progress-bar {
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #0f62fe;
+  border-radius: 2px;
+  width: 0;
+  transition: width 0.3s;
+}
